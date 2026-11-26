@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Arsh — From Niya</title>
+
+  <!-- 2026 Editorial + Handwritten Font Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-wine: #3d070b;
+      --bg-espresso: #210607;
+      --blush-heart: #f6c8cc;
+      --cream-text: #fdf6f2;
+      --cream-muted: rgba(253, 246, 242, 0.85);
+      --gold-dust: #f3d08a;
+      --gold-border: rgba(243, 208, 138, 0.34);
+      --gold-glow: 0 24px 54px -12px rgba(15, 2, 3, 0.75), inset 0 1px 1px rgba(243, 208, 138, 0.25);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* MAIN BACKGROUND: Deep Wine Burgundy with Scattered Blush-Pink Hearts */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-wine);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%233d070b'/%3E%3Cpath d='M32 28c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(-10 32 34)'/%3E%3Cpath d='M132 42c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(14 132 48)'/%3E%3Cpath d='M82 96c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(-6 82 102)'/%3E%3Cpath d='M172 122c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(16 172 128)'/%3E%3Cpath d='M40 162c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(12 40 168)'/%3E%3Cpath d='M128 174c-2.6-3.8-8-3.8-9.6 1-1.6 4.8 3.8 9 9.6 13.8 5.8-4.8 11.2-9 9.6-13.8-1.6-4.8-7-4.8-9.6-1z' fill='%23f6c8cc' transform='rotate(-14 128 180)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      color: var(--cream-text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Warm Vignette + Pinch of Golden Dust Layer */
+    .golden-dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 45%, rgba(243, 208, 138, 0.09) 0%, rgba(18, 2, 4, 0.62) 100%);
+      overflow: hidden;
+    }
+
+    .dust-speck {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6d6 0%, #f3d08a 60%, transparent 100%);
+      box-shadow: 0 0 8px rgba(243, 208, 138, 0.85);
+      opacity: 0;
+      animation: twinkleDrift linear infinite;
+    }
+
+    @keyframes twinkleDrift {
+      0% { transform: translateY(15px) scale(0.5); opacity: 0; }
+      30% { opacity: 0.85; }
+      70% { opacity: 0.7; }
+      100% { transform: translateY(-75px) scale(1.1); opacity: 0; }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 450px;
+      padding: 16px 24px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .scribble-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 1.48rem;
+      color: var(--gold-dust);
+      background: rgba(33, 6, 7, 0.72);
+      backdrop-filter: blur(10px);
+      padding: 3px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-border);
+      transform: rotate(-1.2deg);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Segmented Story Progress Bar */
+    .progress-track {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      padding: 4px 6px;
+    }
+
+    .progress-segment {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(253, 246, 242, 0.18);
+      cursor: pointer;
+      transition: background 0.35s ease, transform 0.3s var(--spring);
+    }
+
+    .progress-segment.passed {
+      background: rgba(243, 208, 138, 0.65);
+    }
+
+    .progress-segment.active {
+      background: var(--gold-dust);
+      box-shadow: 0 0 10px rgba(243, 208, 138, 0.8);
+      transform: scaleY(1.3);
+    }
+
+    /* Continuous Sliding Stage */
+    .stage {
+      width: 100%;
+      max-width: 450px;
+      height: 545px;
+      position: relative;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .slides-track {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(75px) scale(0.93) rotate(1.5deg);
+      transition: transform 0.6s var(--smooth), opacity 0.45s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1) rotate(0deg);
+      z-index: 5;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-75px) scale(0.93) rotate(-1.5deg);
+      z-index: 1;
+    }
+
+    /* Card Themes Alternating Your Uploaded Patterns */
+    .card {
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      border: 1.5px solid var(--gold-border);
+      box-shadow: var(--gold-glow);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pattern A: Espresso-Burgundy with Crisp Cream Polka Dots */
+    .theme-dots {
+      background-color: var(--bg-espresso);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Crect width='90' height='90' fill='%23210607'/%3E%3Ccircle cx='22' cy='22' r='2.6' fill='%23fdf6f2'/%3E%3Ccircle cx='67' cy='67' r='2.6' fill='%23fdf6f2'/%3E%3C/svg%3E");
+      background-size: 90px 90px;
+    }
+
+    /* Pattern B: Espresso-Burgundy with Cream Blossom Flowers */
+    .theme-flowers {
+      background-color: var(--bg-espresso);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23210607'/%3E%3Cg transform='translate(48,48)'%3E%3Ccircle cx='0' cy='-10' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='9.5' cy='-3' r='6' fill='%23efe0be'/%3E%3Ccircle cx='6' cy='8' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='-6' cy='8' r='6' fill='%23efe0be'/%3E%3Ccircle cx='-9.5' cy='-3' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='0' cy='0' r='3.2' fill='%238c6239'/%3E%3C/g%3E%3Cg transform='translate(138,136) rotate(22)'%3E%3Ccircle cx='0' cy='-10' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='9.5' cy='-3' r='6' fill='%23efe0be'/%3E%3Ccircle cx='6' cy='8' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='-6' cy='8' r='6' fill='%23efe0be'/%3E%3Ccircle cx='-9.5' cy='-3' r='6' fill='%23f4e3c3'/%3E%3Ccircle cx='0' cy='0' r='3.2' fill='%238c6239'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Pattern C: Wine-Burgundy with Blush-Pink Hearts + Golden Shimmer */
+    .theme-hearts {
+      background-color: #38060a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%2338060a'/%3E%3Cpath d='M28 24c-2.2-3.2-6.8-3.2-8.2.8-1.4 4 3.2 7.6 8.2 11.6 5-4 9.6-7.6 8.2-11.6-1.4-4-6-4-8.2-.8z' fill='%23f6c8cc' transform='rotate(-10 28 29)'/%3E%3Cpath d='M110 42c-2.2-3.2-6.8-3.2-8.2.8-1.4 4 3.2 7.6 8.2 11.6 5-4 9.6-7.6 8.2-11.6-1.4-4-6-4-8.2-.8z' fill='%23f6c8cc' transform='rotate(14 110 47)'/%3E%3Cpath d='M68 92c-2.2-3.2-6.8-3.2-8.2.8-1.4 4 3.2 7.6 8.2 11.6 5-4 9.6-7.6 8.2-11.6-1.4-4-6-4-8.2-.8z' fill='%23f6c8cc' transform='rotate(-6 68 97)'/%3E%3Cpath d='M132 132c-2.2-3.2-6.8-3.2-8.2.8-1.4 4 3.2 7.6 8.2 11.6 5-4 9.6-7.6 8.2-11.6-1.4-4-6-4-8.2-.8z' fill='%23f6c8cc' transform='rotate(12 132 137)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Subtle Dark Glass Content Panel inside Card for Effortless Reading */
+    .glass-panel {
+      background: rgba(24, 4, 6, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 208, 138, 0.24);
+      border-radius: 24px;
+      padding: 20px 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Top Card Metadata */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dust);
+    }
+
+    .chapter-pill {
+      background: rgba(243, 208, 138, 0.14);
+      border: 1px solid rgba(243, 208, 138, 0.3);
+      padding: 4px 11px;
+      border-radius: 99px;
+      color: var(--gold-dust);
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--cream-text);
+    }
+
+    h1 { font-size: 1.85rem; }
+    h2 { font-size: 1.58rem; }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--cream-muted);
+    }
+
+    /* Cute Hand-Drawn SVG Illustration Container */
+    .doodle-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .doodle-svg {
+      width: 124px;
+      height: 124px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      animation: gentleFloat 3.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+
+    .tear-drop {
+      animation: tearGlisten 2.2s ease-in-out infinite;
+    }
+
+    @keyframes tearGlisten {
+      0%, 100% { opacity: 0.75; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(2px); }
+    }
+
+    /* Handwritten Cue at Bottom of Cards */
+    .slide-cue {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      color: var(--blush-heart);
+      text-align: right;
+      opacity: 0.92;
+    }
+
+    /* Final Letter Box */
+    .final-letter-box {
+      background: rgba(255, 248, 245, 0.95);
+      color: #240707;
+      border-radius: 22px;
+      padding: 18px 20px;
+      border: 1.5px solid var(--gold-dust);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .final-letter-box p {
+      color: #2d1115;
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
+
+    .signoff-line {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(61, 7, 11, 0.22);
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #6b0f1a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Interactive Action Button */
+    .btn-forgive {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f3d08a 0%, #e4b660 100%);
+      color: #240707;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -6px rgba(243, 208, 138, 0.5);
+      transition: transform 0.25s var(--spring), filter 0.2s ease;
+    }
+
+    .btn-forgive:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.05);
+    }
+
+    .btn-forgive:active {
+      transform: scale(0.97);
+    }
+
+    /* Bottom Navigation Controls */
+    .nav-controls {
+      width: 100%;
+      max-width: 450px;
+      padding: 6px 24px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      background: rgba(33, 6, 7, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      color: var(--cream-text);
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s var(--spring);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold-dust);
+      color: var(--gold-dust);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold-dust);
+      opacity: 0.85;
+    }
+
+    /* Celebration Floating Elements */
+    .floating-heart {
+      position: fixed;
+      bottom: 70px;
+      font-size: 1.65rem;
+      pointer-events: none;
+      z-index: 100;
+      animation: riseHeart 2.5s ease-out forwards;
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-440px) scale(1.35) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shimmering Golden Dust Overlay -->
+  <div class="golden-dust-layer" id="goldenDustLayer"></div>
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <span class="scribble-tag">For you ❤️🫂</span>
+    <div class="progress-track" id="progressTrack"></div>
+  </header>
+
+  <!-- Continuous Sliding Stage -->
+  <main class="stage" id="cardStage">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- SLIDE 1: SAD PANDA WITH TEARFUL EYES -->
+      <section class="slide active" data-index="0">
+        <div class="card theme-dots">
+          <div class="card-header">
+            <span>01 / 05</span>
+            <span class="chapter-pill">I'm Sorry</span>
+          </div>
+
+          <div class="doodle-stage">
+            <!-- Custom Hand-Drawn Sad Panda with Tearful Eyes -->
+            <svg class="doodle-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="36" r="16" fill="#1E1214" stroke="#F3D08A" stroke-width="2"/>
+              <circle cx="100" cy="36" r="16" fill="#1E1214" stroke="#F3D08A" stroke-width="2"/>
+              <ellipse cx="70" cy="72" rx="44" ry="38" fill="#FFFDFB" stroke="#240707" stroke-width="3"/>
+              <ellipse cx="51" cy="68" rx="12" ry="15" transform="rotate(18 51 68)" fill="#1E1214"/>
+              <ellipse cx="89" cy="68" rx="12" ry="15" transform="rotate(-18 89 68)" fill="#1E1214"/>
+              <path d="M40 50 Q50 46 58 53" stroke="#1E1214" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M100 50 Q90 46 82 53" stroke="#1E1214" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="52" cy="67" r="5" fill="#FFFFFF"/>
+              <circle cx="50" cy="65" r="2" fill="#8CD3FF"/>
+              <circle cx="88" cy="67" r="5" fill="#FFFFFF"/>
+              <circle cx="86" cy="65" r="2" fill="#8CD3FF"/>
+              <path class="tear-drop" d="M44 76 C44 76 39 83 44 86 C49 83 44 76 44 76 Z" fill="#9EE0FF"/>
+              <path class="tear-drop" d="M96 76 C96 76 91 83 96 86 C101 83 96 76 96 76 Z" fill="#9EE0FF"/>
+              <ellipse cx="38" cy="80" rx="6" ry="3.5" fill="#F6C8CC" opacity="0.8"/>
+              <ellipse cx="102" cy="80" rx="6" ry="3.5" fill="#F6C8CC" opacity="0.8"/>
+              <ellipse cx="70" cy="78" rx="5" ry="3.5" fill="#1E1214"/>
+              <path d="M62 88 Q70 83 78 88" stroke="#1E1214" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M70 122 C70 122 50 109 50 98 C50 91 57 88 62 92 C66 95 70 99 70 99 C70 99 74 95 78 92 C83 88 90 91 90 98 C90 109 70 122 70 122 Z" fill="#C92A3E" stroke="#FFFDFB" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="glass-panel">
+            <h1>I owe you a genuine apology.</h1>
+            <p style="margin-top: 10px;">I don't really know how to put everything into words, but I'm sorry for the things I did, for the way I made you feel, and for hurting you when that was never what I wanted to do.</p>
+          </div>
+
+          <div class="slide-cue">Swipe to keep reading →</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: NO EXCUSES -->
+      <section class="slide" data-index="1">
+        <div class="card theme-flowers">
+          <div class="card-header">
+            <span>02 / 05</span>
+            <span class="chapter-pill">No Excuses</span>
+          </div>
+
+          <div class="glass-panel" style="margin: auto 0;">
+            <h2>Your feelings are valid.</h2>
+            <p style="margin-top: 12px;">I know saying "I didn't mean to" doesn't undo anything, and I don't want to use that as an excuse. Maybe I didn't realise how much my actions would hurt you, but that doesn't make your feelings any less valid. I wish I could go back and handle things differently.</p>
+          </div>
+
+          <div class="slide-cue">Keep sliding →</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: FRIENDSHIP -->
+      <section class="slide" data-index="2">
+        <div class="card theme-hearts">
+          <div class="card-header">
+            <span>03 / 05</span>
+            <span class="chapter-pill">Our Friendship</span>
+          </div>
+
+          <div class="doodle-stage">
+            <!-- Heart & Hug Doodle -->
+            <svg class="doodle-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 98C60 98 20 72 20 44C20 30 31 20 44 20C52 20 57 24 60 29C63 24 68 20 76 20C89 20 100 30 100 44C100 72 60 98 60 98Z" fill="#F6C8CC" stroke="#F3D08A" stroke-width="2.5"/>
+              <path d="M40 54 C46 58 54 58 60 54" stroke="#240707" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M60 54 C66 58 74 58 80 54" stroke="#240707" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="glass-panel">
+            <h2>I don't want to lose you.</h2>
+            <p style="margin-top: 10px;">Honestly, I don't want to lose you. Your friendship means more to me than I probably ever managed to show properly. I hate that I might have made you feel unimportant, misunderstood, or hurt. I never wanted to become a reason for your sadness.</p>
+          </div>
+
+          <div class="slide-cue">Next →</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: SPACE & CHANCE -->
+      <section class="slide" data-index="3">
+        <div class="card theme-dots">
+          <div class="card-header">
+            <span>04 / 05</span>
+            <span class="chapter-pill">Genuinely Sorry</span>
+          </div>
+
+          <div class="glass-panel" style="margin: auto 0;">
+            <h2>I'll respect your space.</h2>
+            <p style="margin-top: 12px;">I just want you to know that I'm genuinely sorry. If you need time or space, I'll respect that. But if there's still a chance to make things right, I'd really want to try, because I don't want to lose a friendship that means so much to me.</p>
+          </div>
+
+          <div class="slide-cue">One last slide →</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: FINAL SORRY & REGARDS - NIYA -->
+      <section class="slide" data-index="4">
+        <div class="card theme-flowers" style="justify-content: space-between;">
+          <div class="card-header">
+            <span>05 / 05</span>
+            <span class="chapter-pill">From Niya</span>
+          </div>
+
+          <div class="final-letter-box">
+            <p>
+              I'm sorry, truly. Not just because things feel different now, but because you deserved better from me.
+            </p>
+            <div class="signoff-line">
+              <span>sorry veree yaara ❤️🫂</span>
+              <span>Regards - Niya</span>
+            </div>
+          </div>
+
+          <button class="btn-forgive" id="forgiveBtn" onclick="celebrateForgiveness(event)">
+            sorry veree yaara ❤️🫂
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="nav-controls">
+    <button class="nav-btn" id="prevBtn" disabled>← Back</button>
+    <span class="hint-text" id="hintText">Swipe or tap Next</span>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progressTrack = document.getElementById('progressTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const stage = document.getElementById('cardStage');
+    const hintText = document.getElementById('hintText');
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // Generate Golden Dust Particles
+    const dustLayer = document.getElementById('goldenDustLayer');
+    for (let i = 0; i < 38; i++) {
+      const speck = document.createElement('div');
+      speck.classList.add('dust-speck');
+      const size = Math.random() * 3.5 + 1.5;
+      speck.style.width = size + 'px';
+      speck.style.height = size + 'px';
+      speck.style.left = Math.random() * 100 + 'vw';
+      speck.style.top = Math.random() * 100 + 'vh';
+      speck.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      speck.style.animationDelay = (Math.random() * 5) + 's';
+      dustLayer.appendChild(speck);
+    }
+
+    // Build Segmented Story Bar
+    slides.forEach((_, idx) => {
+      const seg = document.createElement('div');
+      seg.classList.add('progress-segment');
+      if (idx === 0) seg.classList.add('active');
+      seg.addEventListener('click', () => goToSlide(idx));
+      progressTrack.appendChild(seg);
+    });
+
+    const segments = document.querySelectorAll('.progress-segment');
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'prev');
+        if (idx === currentIndex) {
+          slide.classList.add('active');
+        } else if (idx < currentIndex) {
+          slide.classList.add('prev');
+        }
+      });
+
+      segments.forEach((seg, idx) => {
+        seg.classList.remove('active', 'passed');
+        if (idx === currentIndex) seg.classList.add('active');
+        else if (idx < currentIndex) seg.classList.add('passed');
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === totalSlides - 1;
+      nextBtn.innerHTML = currentIndex === totalSlides - 1 ? 'Done ✨' : 'Next →';
+      hintText.innerText = currentIndex === totalSlides - 1 ? 'Regards - Niya' : 'Swipe or tap Next';
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentIndex = index;
+      updateUI();
+    }
+
+    // Tap left/right side of stage for continuous sliding
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('#forgiveBtn')) return;
+      const rect = stage.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width * 0.28) {
+        goToSlide(currentIndex - 1);
+      } else {
+        goToSlide(currentIndex + 1);
+      }
+    });
+
+    // Button Navigation
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Keyboard Arrow Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') goToSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+    });
+
+    // Touch Swipe Support for Mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }
+
+    // Floating Heart & Hug Celebration on Final Slide
+    function celebrateForgiveness(e) {
+      e.stopPropagation();
+      const btn = document.getElementById('forgiveBtn');
+      btn.innerHTML = "sorry veree yaara ❤️🫂";
+      btn.style.background = "linear-gradient(135deg, #f6c8cc 0%, #f3d08a 100%)";
+
+      const symbols = ['❤️', '🫂', '✨', '🤍'];
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const item = document.createElement('div');
+          item.classList.add('floating-heart');
+          item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+          item.style.left = Math.random() * 88 + 6 + 'vw';
+          item.style.animationDuration = (Math.random() * 1.2 + 1.6) + 's';
+          document.body.appendChild(item);
+          setTimeout(() => item.remove(), 2600);
+        }, i * 70);
+      }
+    }
+  </script>
+</body>
+</html>
